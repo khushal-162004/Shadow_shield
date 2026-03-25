@@ -44,8 +44,6 @@ public class SecretCodeSetupActivity extends AppCompatActivity {
         editor.putString("SECRET_CODE", code);
         editor.apply();
 
-        Toast.makeText(this, "Secret code set successfully", Toast.LENGTH_SHORT).show();
-
         // Go to main disguised app
         startActivity(new Intent(this, MainActivity.class));
         finish();

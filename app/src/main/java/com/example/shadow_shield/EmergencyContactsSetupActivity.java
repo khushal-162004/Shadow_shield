@@ -96,9 +96,9 @@ public class EmergencyContactsSetupActivity extends AppCompatActivity {
             }
         }
         
-        // Update the adapter with filtered results
+        // Update the adapter with filtered results using custom layout for dark theme
         adapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_list_item_multiple_choice,
+                R.layout.item_contact,
                 filteredNames);
         
         listView.setAdapter(adapter);
@@ -135,8 +135,9 @@ public class EmergencyContactsSetupActivity extends AppCompatActivity {
         filteredNames.addAll(contactNames);
         filteredNumbers.addAll(contactNumbers);
 
+        // Using custom layout for dark theme
         adapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_list_item_multiple_choice,
+                R.layout.item_contact,
                 filteredNames);
 
         listView.setAdapter(adapter);
@@ -169,10 +170,7 @@ public class EmergencyContactsSetupActivity extends AppCompatActivity {
         editor.putString("EMERGENCY_CONTACTS", selectedNumbers.toString());
         editor.apply();
 
-        Toast.makeText(this,
-                "Emergency contacts saved",
-                Toast.LENGTH_SHORT).show();
-
+        // Navigate to MainActivity
         startActivity(new Intent(this, MainActivity.class));
         finish();
     }
